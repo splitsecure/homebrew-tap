@@ -1,5 +1,5 @@
 # The Homebrew cask of SplitSecure, for the tap splitsecure/homebrew-tap. The
-# release workflow (.github/workflows/release-s2-macos.yml) fills in the
+# release workflow (.github/workflows/release-s2.yml) fills in the
 # @@...@@ fields with scripts/render-splitsecure-cask.sh, and pushes the
 # result to the tap as Casks/splitsecure.rb.
 #
@@ -12,17 +12,22 @@
 # binary that a manual `sudo s2 pkg uninstall` already removed: Homebrew
 # fails an uninstall whose script executable is missing.
 cask "splitsecure" do
-  version "0.0.2"
-  sha256 "4007b1e152048efe5b1b6a5eea35efd69089df72318659d31cd38361d3da9e51"
+  version "0.1.3"
+  sha256 "1a57ee04e9b3b92fbc5dc6a4d59bb387ffdc61def81ab58c9778176c3624dc8f"
 
-  url "https://splitsecure-distribution-us-east-2.s3.us-east-2.amazonaws.com/releases/macos/SplitSecure-0.0.2.pkg"
+  url "https://packages.splitsecure.com/macos/splitsecure-#{version}.pkg"
   name "SplitSecure"
   desc "Command-line tool and daemon for SplitSecure vaults"
   homepage "https://splitsecure.com/"
 
+  livecheck do
+    url "https://packages.splitsecure.com/LATEST"
+    regex(/^(\d+(?:\.\d+)+)$/i)
+  end
+
   depends_on macos: :monterey
 
-  pkg "SplitSecure-#{version}.pkg"
+  pkg "splitsecure-#{version}.pkg"
 
   uninstall launchctl: [
               "com.splitsecure.s2",
