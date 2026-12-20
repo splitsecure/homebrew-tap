@@ -12,27 +12,22 @@
 # binary that a manual `sudo s2 pkg uninstall` already removed: Homebrew
 # fails an uninstall whose script executable is missing.
 cask "splitsecure" do
-  version "0.1.3"
-  sha256 "1a57ee04e9b3b92fbc5dc6a4d59bb387ffdc61def81ab58c9778176c3624dc8f"
+  version "0.2.1"
+  sha256 "02289ac6164f0323c6c0fd088739ecb169e9e8bdaaf54903f3a680f9c0a671ab"
 
-  url "https://packages.splitsecure.com/macos/splitsecure-#{version}.pkg"
+  url "https://packages.splitsecure.com/macos/splitsecure-0.2.1.pkg"
   name "SplitSecure"
   desc "Command-line tool and daemon for SplitSecure vaults"
   homepage "https://splitsecure.com/"
 
-  livecheck do
-    url "https://packages.splitsecure.com/LATEST"
-    regex(/^(\d+(?:\.\d+)+)$/i)
-  end
-
-  depends_on macos: :monterey
+  depends_on macos: :ventura
 
   pkg "splitsecure-#{version}.pkg"
 
   uninstall launchctl: [
-              "com.splitsecure.s2",
-              "com.splitsecure.s2.machine",
-              "com.splitsecure.s2.user",
+              "com.splitsecure.daemon",
+              "com.splitsecure.daemon.machine",
+              "com.splitsecure.daemon.user",
             ],
             script:    {
               executable:   "/bin/sh",
