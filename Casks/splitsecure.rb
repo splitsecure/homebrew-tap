@@ -12,10 +12,10 @@
 # binary that a manual `sudo s2 pkg uninstall` already removed: Homebrew
 # fails an uninstall whose script executable is missing.
 cask "splitsecure" do
-  version "0.2.1"
-  sha256 "02289ac6164f0323c6c0fd088739ecb169e9e8bdaaf54903f3a680f9c0a671ab"
+  version "0.3.0"
+  sha256 "a3c2ba2e6089d4953e309809e6292318d75bb60bf0be0b29257ffa580a90eac8"
 
-  url "https://packages.splitsecure.com/macos/splitsecure-0.2.1.pkg"
+  url "https://packages.splitsecure.com/macos/splitsecure-0.3.0.pkg"
   name "SplitSecure"
   desc "Command-line tool and daemon for SplitSecure vaults"
   homepage "https://splitsecure.com/"
